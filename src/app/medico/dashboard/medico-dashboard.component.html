@@ -1,0 +1,38 @@
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>Panel Médico</h2>
+        </div>
+
+        <nav class="menu-items">
+            <button class="menu-btn active">Inicio</button>
+            <button class="menu-btn">Pacientes</button>
+            <button class="menu-btn">Citas Pendientes</button>
+            <button class="menu-btn">Citas Aprobadas</button>
+            <button class="menu-btn">Citas Canceladas</button>
+        </nav>
+
+        <div class="logout-section">
+            <button class="btn-logout" (click)="logout()">Cerrar Sesión</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="welcome-banner">
+            <h1>Bienvenido al Panel Médico</h1>
+            <p>Sistema de Gestión de Posta Médica Valdiviezo</p>
+        </div>
+
+        <div class="content-grid">
+            <div class="card">
+                <h3>Gestión de Citas</h3>
+                <p>Revise sus citas pendientes, aprobadas y canceladas desde el menú lateral.</p>
+            </div>
+
+            <div class="card">
+                <h3>Pacientes</h3>
+                <p>Acceda a la información de sus pacientes y su historial médico.</p>
+            </div>
+        </div>
+    </main>
+</div>
