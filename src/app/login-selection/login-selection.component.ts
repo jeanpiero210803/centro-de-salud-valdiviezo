@@ -16,6 +16,10 @@ export class LoginSelectionComponent {
     this.router.navigate(['/login-paciente']);
   }
 
+  irALoginMedico() {
+    this.router.navigate(['/login-medico']);
+  }
+
   irALoginAdmin() {
     this.router.navigate(['/login-admin']);
   }
