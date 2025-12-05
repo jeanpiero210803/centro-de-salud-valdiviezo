@@ -1,0 +1,237 @@
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>Panel Médico</h2>
+        </div>
+
+        <nav class="menu-items">
+            <button class="menu-btn" [class.active]="currentView === 'inicio'" (click)="setView('inicio')">Inicio</button>
+            <button class="menu-btn" [class.active]="currentView === 'pacientes'" (click)="setView('pacientes')">Pacientes</button>
+            <button class="menu-btn" [class.active]="currentView === 'citas-pendientes'" (click)="setView('citas-pendientes')">Citas Pendientes</button>
+            <button class="menu-btn" [class.active]="currentView === 'citas-aprobadas'" (click)="setView('citas-aprobadas')">Citas Aprobadas</button>
+            <button class="menu-btn" [class.active]="currentView === 'citas-canceladas'" (click)="setView('citas-canceladas')">Citas Canceladas</button>
+        </nav>
+
+        <div class="logout-section">
+            <button class="btn-logout" (click)="logout()">Cerrar Sesión</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <!-- VISTA INICIO -->
+        <div *ngIf="currentView === 'inicio'">
+            <div class="welcome-banner">
+                <h1>Bienvenido al Panel Médico</h1>
+                <p>Sistema de Gestión de Posta Médica Valdiviezo</p>
+            </div>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Gestión de Citas</h3>
+                    <p>Revise sus citas pendientes, aprobadas y canceladas desde el menú lateral.</p>
+                </div>
+                <div class="card">
+                    <h3>Pacientes</h3>
+                    <p>Acceda a la información de sus pacientes y su historial médico.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA PACIENTES -->
+        <div *ngIf="currentView === 'pacientes'">
+            <h2>Gestión de Pacientes</h2>
+            <div class="mb-3">
+                <button class="btn btn-info text-white">
+                    <i class="bi bi-arrow-clockwise"></i> Actualizar
+                </button>
+            </div>
+
+            <div class="card p-3 shadow-sm">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombres</th>
+                                <th>Apellidos</th>
+                                <th>DNI</th>
+                                <th>Fecha Nacimiento</th>
+                                <th>Sexo</th>
+                                <th>Estado</th>
+                                <th>Ubigeo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let p of pacientes">
+                                <td>{{ p.id }}</td>
+                                <td>{{ p.nombres }}</td>
+                                <td>{{ p.apellidos }}</td>
+                                <td>{{ p.dni }}</td>
+                                <td>{{ p.fechaNacimiento }}</td>
+                                <td>{{ p.sexo }}</td>
+                                <td>{{ p.estado }}</td>
+                                <td>{{ p.ubigeo }}</td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm" (click)="verResumen(resumenModal, p)">
+                                        Resumen
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA CITAS PENDIENTES -->
+        <div *ngIf="currentView === 'citas-pendientes'">
+            <h2>Citas Pendientes</h2>
+            <div class="card p-3 shadow-sm mt-3">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle">
+                        <thead class="table-warning">
+                            <tr>
+                                <th>ID</th>
+                                <th>Paciente</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Motivo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let c of citasPendientes">
+                                <td>{{ c.id }}</td>
+                                <td>{{ c.paciente }}</td>
+                                <td>{{ c.fecha }}</td>
+                                <td>{{ c.hora }}</td>
+                                <td>{{ c.motivo }}</td>
+                                <td>
+                                    <button class="btn btn-success btn-sm me-2" (click)="aceptarCita(c.id)">
+                                        Aceptar
+                                    </button>
+                                    <button class="btn btn-danger btn-sm" (click)="cancelarCita(c.id)">
+                                        Cancelar
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr *ngIf="citasPendientes.length === 0">
+                                <td colspan="6" class="text-center">No hay citas pendientes.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA CITAS APROBADAS -->
+        <div *ngIf="currentView === 'citas-aprobadas'">
+            <h2>Citas Aprobadas</h2>
+             <div class="card p-3 shadow-sm mt-3">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle">
+                        <thead class="table-success">
+                            <tr>
+                                <th>ID</th>
+                                <th>Paciente</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Motivo</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let c of citasAprobadas">
+                                <td>{{ c.id }}</td>
+                                <td>{{ c.paciente }}</td>
+                                <td>{{ c.fecha }}</td>
+                                <td>{{ c.hora }}</td>
+                                <td>{{ c.motivo }}</td>
+                                <td><span class="badge bg-success">Aprobada</span></td>
+                            </tr>
+                            <tr *ngIf="citasAprobadas.length === 0">
+                                <td colspan="6" class="text-center">No hay citas aprobadas.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA CITAS CANCELADAS -->
+        <div *ngIf="currentView === 'citas-canceladas'">
+            <h2>Citas Canceladas</h2>
+             <div class="card p-3 shadow-sm mt-3">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle">
+                        <thead class="table-danger">
+                            <tr>
+                                <th>ID</th>
+                                <th>Paciente</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Motivo</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let c of citasCanceladas">
+                                <td>{{ c.id }}</td>
+                                <td>{{ c.paciente }}</td>
+                                <td>{{ c.fecha }}</td>
+                                <td>{{ c.hora }}</td>
+                                <td>{{ c.motivo }}</td>
+                                <td><span class="badge bg-danger">Cancelada</span></td>
+                            </tr>
+                             <tr *ngIf="citasCanceladas.length === 0">
+                                <td colspan="6" class="text-center">No hay citas canceladas.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- MODAL RESUMEN -->
+<ng-template #resumenModal let-modal>
+    <div class="modal-header bg-primary text-white">
+        <h4 class="modal-title">Resumen del Paciente</h4>
+        <button type="button" class="btn-close btn-close-white" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body" *ngIf="selectedPatient">
+        <div class="row">
+            <div class="col-md-12 text-center mb-4">
+                <div class="avatar-placeholder bg-light rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                    <span style="font-size: 3rem; color: #aaa;">User</span>
+                </div>
+                <h5 class="mt-2">{{ selectedPatient.nombres }} {{ selectedPatient.apellidos }}</h5>
+                <p class="text-muted">DNI: {{ selectedPatient.dni }}</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Fecha de Nacimiento:</strong> {{ selectedPatient.fechaNacimiento }}</p>
+                <p><strong>Sexo:</strong> {{ selectedPatient.sexo === 'M' ? 'Masculino' : 'Femenino' }}</p>
+                <p><strong>Estado:</strong> {{ selectedPatient.estado }}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Ubigeo:</strong> {{ selectedPatient.ubigeo }}</p>
+                <p><strong>Dirección:</strong> {{ selectedPatient.direccion }}</p>
+                <p><strong>Teléfono:</strong> {{ selectedPatient.telefono }}</p>
+                <p><strong>Email:</strong> {{ selectedPatient.email }}</p>
+            </div>
+        </div>
+        <hr>
+        <h6>Historial Reciente (Mock)</h6>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">Cita General - 20/11/2023 - Atendido</li>
+            <li class="list-group-item">Examen de Sangre - 15/10/2023 - Completado</li>
+        </ul>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="modal.close('Close click')">Cerrar</button>
+    </div>
+</ng-template>

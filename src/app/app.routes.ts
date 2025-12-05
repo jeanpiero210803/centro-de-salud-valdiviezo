@@ -24,8 +24,8 @@ export const routes: Routes = [
     {
         path: 'medico',
         loadComponent: () =>
-            import('./features/medico/components/main-medico/main-medico')
-                .then(m => m.MainMedico)
+            import('./medico/dashboard/medico-dashboard.component')
+                .then(m => m.MedicoDashboardComponent)
     },
     {
         path: 'gestion-pacientes-legacy', // Renamed to avoid conflict if user meant admin management
